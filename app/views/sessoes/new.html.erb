@@ -1,19 +1,18 @@
 <style>
-  /* Remove o padding do <main> para que o nosso layout ocupe o ecrã todo */
-  .main-container-full-width {
+
+.main-container-full-width {
     padding: 0 !important;
   }
 
   .split-screen-container {
     display: flex;
-    /* Usa a altura total da viewport menos a altura aproximada da sua navbar */
     min-height: calc(100vh - 67px); 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
 
-  /* --- Metade Esquerda (Formulário) --- */
-  .split-screen-form-pane {
-    flex: 1.2; /* Um pouco maior que a metade da imagem */
+
+.split-screen-form-pane {
+    flex: 1.2; 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -42,13 +41,13 @@
     text-align: center;
   }
 
-  /* --- Metade Direita (Imagem) --- */
-  .split-screen-image-pane {
+
+.split-screen-image-pane {
     flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #f8f9fa; /* Fundo cinza claro para destacar */
+    background-color: #f8f9fa; 
   }
 
   .brasao-logo-split {
@@ -56,7 +55,6 @@
     height: auto;
   }
 
-  /* --- Estilos do Formulário --- */
   .form-field { margin-bottom: 1.5rem; }
   .form-field label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #495057; }
   .form-input { width: 100%; padding: 0.8rem 1rem; border: 1px solid #ced4da; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
@@ -65,7 +63,6 @@
   .password-reset-link a { color: #007bff; text-decoration: none; font-size: 0.9em; }
   .password-reset-link a:hover { text-decoration: underline; }
 
-  /* --- Responsividade para Telemóveis --- */
   @media (max-width: 800px) {
     .split-screen-container {
       flex-direction: column;
@@ -79,15 +76,12 @@
 
 <div class="split-screen-container">
   
-  <!-- METADE ESQUERDA: FORMULÁRIO -->
   <div class="split-screen-form-pane">
     <div class="login-form-box">
       
-      <%# Títulos corrigidos para uma melhor hierarquia visual %>
       <h2>Biblioteca Ney Pontes</h2>
-      <p>Faça login para aceder ao sistema.</p>
+      <p>Faça login para Entrar no sistema.</p>
 
-      <%# O formulário começa aqui %>
       <%= form_with(url: login_path, local: true) do |form| %>
         <div class="form-field">
           <%= form.label :email, "Endereço de e-mail" %>
@@ -100,9 +94,8 @@
         <div class="form-actions">
           <%= form.submit "Entrar", class: "btn-primary-login" %>
         </div>
-      <% end %> <%# O formulário TERMINA AQUI %>
+      <% end %> 
 
-      <%# Link "Esqueceu a senha?" movido para dentro da caixa de login, mas fora do formulário %>
       <div class="password-reset-link">
         <%= link_to "Esqueceu a senha?", new_recuperacao_senha_path %>
       </div>
@@ -110,15 +103,13 @@
     </div>
   </div>
 
-  <!-- METADE DIREITA: IMAGEM -->
   <div class="split-screen-image-pane">
     <%= image_tag "brasao.png", alt: "Brasão da Biblioteca", class: "brasao-logo-split" %>
   </div>
 
-</div> <%# Fim do .split-screen-container %>
+</div> 
 
 
-<%# Script para remover o padding da tag <main> apenas nesta página %>
 <script>
   const mainElement = document.querySelector('main');
   if (mainElement) {
