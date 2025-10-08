@@ -1,0 +1,39 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1>Bibliotecários</h1>
+  <%# O botão de novo só aparece para supervisores %>
+  <% if bibliotecario_atual.supervisor? %>
+    <%= link_to "Novo Bibliotecário", new_bibliotecario_path, class: "btn btn-primary" %>
+  <% end %>
+</div>
+
+<br>
+<div class="table-responsive-wrapper">
+ <table class="table">
+   <thead>
+     <tr>
+       <th>Nome</th>
+       <th>Email</th>
+       <th>Supervisor?</th>
+       <th colspan="3">Ações</th>
+     </tr>
+   </thead>
+
+   <tbody>
+     <% @bibliotecarios.each do |bibliotecario| %>
+       <tr>
+         <td><%= bibliotecario.nome %></td>
+         <td><%= bibliotecario.email %></td>
+         <td><%= bibliotecario.supervisor? ? "Sim" : "Não" %></td>
+         <td><%= link_to "Ver", bibliotecario %></td>
+         <td><%= link_to "Editar", edit_bibliotecario_path(bibliotecario) %></td>
+         <td>
+          <%# Para não se poder apagar a si mesmo e apenas supervisores poderem apagar %>
+           <% if bibliotecario != bibliotecario_atual && bibliotecario_atual.supervisor? %>
+             <%= link_to "Apagar", bibliotecario, class: "link-danger", data: { turbo_method: :delete, turbo_confirm: 'Tem a certeza?' } %>
+           <% end %>
+         </td>
+       </tr>
+     <% end %>
+   </tbody>
+ </table>
+</div>

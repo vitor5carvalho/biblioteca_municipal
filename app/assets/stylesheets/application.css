@@ -1,0 +1,292 @@
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.login-form-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #fff;
+}
+
+.login-form-content {
+  max-width: 300px;
+  width: 100%;
+}
+
+.login-title {
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 3rem;
+  color: #101828;
+}
+
+.login-subtitle {
+  font-size: 30px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.login-welcome-text {
+  color: #6c757d;
+  margin-bottom: 2rem;
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #D0D5DD;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-top: 6px;
+  box-sizing: border-box;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #344054;
+}
+
+.login-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1.5rem;
+}
+
+.login-button:hover {
+  background-color: #0b5ed7;
+}
+
+.forgot-password-link {
+  display: block;
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.login-image-section {
+  flex: 1;
+  background-image: url('livros.jpg'); 
+  background-size: cover;
+  background-position: center;
+  position: relative; 
+}
+
+.login-image-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 50%; 
+  height: auto;
+}
+
+
+.main-header {
+  background: #ffffff;
+  padding: 10px 20px;
+  margin-bottom: 0;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+}
+
+.main-nav {
+  background: #344054; 
+  padding: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.main-nav a {
+  color: #ffffff;
+  margin-right: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  color: #e0e0e0;
+  text-decoration: none;
+}
+
+main {
+  padding: 0 20px 20px 20px;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+th {
+  background-color: #f2f2f2;
+}
+
+
+input[type="text"], input[type="email"], input[type="password"], select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 20px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+
+input[type="submit"], .button-style {
+  background-color: #0d6efd;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+input[type="submit"]:hover, .button-style:hover {
+  background-color: #0b5ed7;
+}
+
+h1 {
+  color: #101828;
+}
+/* --- ESTILOS GERAIS PARA BOTÕES --- */
+
+/* Estilo BASE que serve para TODOS os botões e links estilizados */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none; /* Remove o sublinhado do link */
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.3s, color 0.3s;
+  margin-right: 10px; /* Adiciona um pequeno espaço entre os botões */
+}
+
+/* Estilo para botões PRIMÁRIOS (Salvar, Criar, etc.) */
+.btn-primary {
+  background-color: #007bff; /* Azul */
+  color: white;
+  border-color: #007bff;
+}
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+
+.btn-secondary {
+  background-color: #0056b3;
+  color: white;
+  border-color: #0056b3;
+}
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.btn-danger {
+  background-color: #dc3545; 
+  color: white;
+  border-color: #dc3545;
+}
+.btn-danger:hover {
+  background-color: #c82333;
+}
+/* Estilo para links de perigo (apagar) */
+a.link-danger { /* Usar a.link-danger é mais específico que apenas .link-danger */
+  color: #dc3545 !important; /* Vermelho (o !important garante a prioridade) */
+  text-decoration: none;
+}
+
+a.link-danger:hover {
+  color: #c82333;
+  text-decoration: underline;
+}
+.texto-atrasado {
+  color: #dc3545; /* Vermelho */
+  font-weight: bold;
+}
+@import "tom-select";
+
+/* --- REGRAS GLOBAIS DE RESPONSIVIDADE --- */
+
+/* Garante que o padding e a borda não aumentem o tamanho dos elementos */
+* {
+  box-sizing: border-box;
+}
+
+/* Garante que as imagens nunca estourem o layout dos seus contentores */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  A SOLUÇÃO PARA AS TABELAS:
+  Esta div vai "embrulhar" as tabelas. Em ecrãs pequenos, em vez de
+  a tabela quebrar o layout, ela vai criar uma barra de scroll horizontal
+  APENAS para a tabela, mantendo o resto da página intacto.
+*/
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* Melhora a experiência em iOS */
+}
+
+/*
+  Melhoria para a Navbar em ecrãs muito pequenos.
+  Permite que os links quebrem para a linha de baixo se não couberem.
+*/
+@media (max-width: 768px) {
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

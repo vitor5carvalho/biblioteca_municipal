@@ -1,0 +1,17 @@
+<h1>Crie uma nova senha</h1>
+
+<%= form_with model: @bibliotecario, url: update_password_path(id: params[:id]), method: :patch do |form| %>
+  <div>
+    <%= form.label :password, "Nova Senha" %><br>
+    <%= form.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, "Confirme a Nova Senha" %><br>
+    <%= form.password_field :password_confirmation, required: true %>
+  </div>
+  <br>
+  <div>
+    <%= form.submit "Salvar nova senha" %>
+  </div>
+<% end %>

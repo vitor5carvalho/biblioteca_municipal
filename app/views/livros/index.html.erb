@@ -1,0 +1,45 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1>Livros</h1>
+  <%= link_to "Novo Livro", new_livro_path, class: "btn btn-primary" %>
+</div>
+
+<div style="margin: 20px 0;">
+  <%= form_with(url: livros_path, method: :get, local: true, data: { controller: "autosubmit" }) do |form| %>
+    <%= form.label :query, "Pesquisar por ID, Título ou Autor:" %>
+    <div style="display: flex; gap: 10px;">
+      <%= form.text_field :query, value: params[:query], style: "flex-grow: 1; padding: 8px;", data: { action: "input->autosubmit#search" } %>
+      <%= form.submit "Pesquisar", class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="table-responsive-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Categoria</th>
+        <th>Status</th>
+        <th colspan="3">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @livros.each do |livro| %>
+        <tr>
+          <td><%= livro.id %></td>
+          <td><%= livro.titulo %></td>
+          <td><%= livro.autor&.nome || "N/A" %></td>
+          <td><%= livro.categoria&.nome || "N/A" %></td>
+          <td><%= livro.status %></td>
+          <td><%= link_to "Ver", livro_path(livro) %></td>
+          <td><%= link_to "Editar", edit_livro_path(livro) %></td>
+          <td>
+            <%= link_to "Apagar", livro_path(livro), class: "link-danger", data: { turbo_method: :delete, turbo_confirm: 'Tem certeza que deseja apagar este livro?' } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

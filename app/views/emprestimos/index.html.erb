@@ -1,0 +1,53 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1>Empréstimos Ativos</h1>
+  <%= link_to "Novo Empréstimo", new_emprestimo_path, class: "btn btn-primary" %>
+</div>
+
+<div style="margin: 20px 0;">
+  <%= form_with(url: emprestimos_path, method: :get, local: true) do |form| %>
+    <%= form.label :query, "Pesquisar por Título do Livro ou Nome do Usuário:" %>
+    <div style="display: flex; gap: 10px;">
+      <%= form.text_field :query, value: params[:query], style: "flex-grow: 1; padding: 8px;" %>
+      <%= form.submit "Pesquisar", class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+<div class="table-responsive-wrapper">
+ <table class="table">
+   <thead>
+     <tr>
+       <th>Livro</th>
+       <th>Usuário</th>
+       <th>Data do Empréstimo</th>
+       <th>Devolução Prevista</th>
+       <th>Dias Atrasados</th>
+       <th colspan="3">Ações</th>
+     </tr>
+   </thead>
+
+   <tbody>
+     <% @emprestimos.each do |emprestimo| %>
+       <tr>
+         <td><%= emprestimo.livro&.titulo || "N/A" %></td>
+         <td><%= emprestimo.usuario_biblioteca&.nome_completo || "N/A" %></td>
+         <td><%= l emprestimo.data_emprestimo, format: :short if emprestimo.data_emprestimo %></td>
+         <td><%= l emprestimo.data_devolucao, format: :short if emprestimo.data_devolucao %></td>
+         <td>
+           <% if emprestimo.data_devolucao < Date.current %>
+             <span class="texto-atrasado">
+               <%= (Date.current - emprestimo.data_devolucao).to_i %> dias
+             </span>
+           <% else %>
+             -
+           <% end %>
+         </td>
+         <td><%= link_to "Ver", emprestimo %></td>
+         <td><%= link_to "Editar", edit_emprestimo_path(emprestimo) %></td>
+         <td>
+           <%= button_to "Devolver", devolver_emprestimo_path(emprestimo), method: :patch, class: "btn btn-secondary", form: { data: { turbo_confirm: 'Confirmar devolução deste livro?' } } %>
+         </td>
+       </tr>
+     <% end %>
+   </tbody>
+ </table>
+ </div>

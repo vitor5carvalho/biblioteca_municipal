@@ -1,0 +1,37 @@
+<h1>Detalhes do Usuário</h1>
+
+<p>
+  <strong>Nome Completo:</strong>
+  <%= @usuario_biblioteca.nome_completo %>
+</p>
+
+<p>
+  <strong>CPF:</strong>
+  <%= @usuario_biblioteca.cpf %>
+</p>
+
+<p>
+  <strong>Telefone:</strong>
+  <%= @usuario_biblioteca.telefone %>
+</p>
+
+<p>
+  <strong>Email:</strong>
+  <%= @usuario_biblioteca.email %>
+</p>
+
+<p>
+  <strong>Senha de Empréstimo:</strong>
+  <%= @usuario_biblioteca.senha_emprestimo %>
+</p>
+
+<hr>
+
+<div style="display: flex; align-items: center; gap: 10px;">
+  <%= link_to "Editar", edit_usuario_biblioteca_path(@usuario_biblioteca), class: "btn btn-secondary" %>
+  <%= link_to "Voltar para a lista", usuario_bibliotecas_path, class: "btn btn-secondary" %>
+</div>
+
+<div style="margin-top: 20px;">
+  <%= button_to "Apagar este Usuário", @usuario_biblioteca, method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: 'Tem a certeza que deseja apagar este utilizador? Todos os seus empréstimos também serão apagados.' } } %>
+</div>

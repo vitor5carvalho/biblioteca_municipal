@@ -1,0 +1,51 @@
+<%= form_with(model: bibliotecario) do |form| %>
+  <% if bibliotecario.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(bibliotecario.errors.count, "erro") %> impediram este registo de ser salvo:</h2>
+      <ul>
+        <% bibliotecario.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= form.label :nome %>
+    <%= form.text_field :nome, class: "form-input", required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :email %>
+    <%= form.email_field :email, class: "form-input", required: true %>
+  </div>
+
+  <%# A opção de definir supervisor só aparece para quem já é supervisor %>
+  <% if bibliotecario_atual.supervisor? %>
+    <div class="form-field">
+      <%= form.check_box :supervisor %>
+      <%= form.label :supervisor, "É Supervisor?" %>
+    </div>
+  <% end %>
+
+  <%# A página de criação não tem campo de senha, pois é gerada automaticamente %>
+  <% if bibliotecario.new_record? %>
+    <p><em>A senha provisória será gerada automaticamente ao salvar.</em></p>
+  <% else %>
+    <hr>
+    <p><em>Deixe os campos de senha em branco se não quiser alterá-la.</em></p>
+    <div class="form-field">
+      <%= form.label :password, "Nova Senha" %>
+      <%= form.password_field :password, class: "form-input" %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :password_confirmation, "Confirmação da Nova Senha" %>
+      <%= form.password_field :password_confirmation, class: "form-input" %>
+    </div>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.submit "Salvar", class: "btn btn-primary" %>
+  </div>
+<% end %>

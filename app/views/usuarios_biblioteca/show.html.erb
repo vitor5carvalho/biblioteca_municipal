@@ -1,0 +1,9 @@
+<h1>Detalhes do Usuário</h1>
+
+<p><strong>Nome:</strong> <%= @usuario.nome_completo %></p>
+<p><strong>CPF:</strong> <%= @usuario.cpf %></p>
+<p><strong>Telefone:</strong> <%= @usuario.telefone %></p>
+<p><strong>Email:</strong> <%= @usuario.email %></p>
+<p><strong>Senha de Empréstimo:</strong> <%= @usuario.senha_emprestimo %></p>
+
+<%= link_to "Voltar", usuario_bibliotecas_path %>

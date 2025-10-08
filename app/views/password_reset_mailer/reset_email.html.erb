@@ -1,0 +1,7 @@
+    <h1>Redefina a sua Senha</h1>
+    <p>Olá <%= @bibliotecario.nome %>,</p>
+    <p>Recebemos um pedido para redefinir a sua senha. Clique no link abaixo para criar uma nova senha:</p>
+    <%= link_to "Redefinir Senha", edit_recuperacao_senha_url(@token) %>
+    <p>Este link irá expirar em 30 minutos.</p>
+    <p>Se você não fez este pedido, por favor, ignore este e-mail.</p>
+    

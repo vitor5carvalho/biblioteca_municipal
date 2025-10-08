@@ -1,0 +1,33 @@
+<h1>Buscar Usuário da Biblioteca</h1>
+
+<%= form_with(url: busca_usuario_emprestimos_path, method: :get) do |form| %>
+  <%= form.label :query, "Nome do Usuário:" %>
+  <%= form.text_field :query, value: params[:query] %>
+  <%= form.submit "Procurar" %>
+<% end %>
+
+<hr>
+
+<% if @resultados.any? %>
+  <h3>Resultados da Busca:</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @resultados.each do |usuario| %>
+        <tr>
+          <td><%= usuario.nome_completo %></td>
+          <td><%= usuario.cpf %></td>
+          <td>
+            <%= link_to "Selecionar", new_emprestimo_path(usuario_id: usuario.id) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

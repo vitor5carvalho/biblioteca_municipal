@@ -1,0 +1,43 @@
+<h1>Detalhes do Livro</h1>
+
+<p>
+  <strong>ID:</strong> 
+  <%= @livro.id %>
+</p>
+
+<p>
+  <strong>Título:</strong>
+  <%= @livro.titulo %>
+</p>
+
+<p>
+  <strong>Autor:</strong>
+  <%= @livro.autor&.nome %>
+</p>
+
+<p>
+  <strong>Categoria:</strong>
+  <%= @livro.categoria&.nome %>
+</p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @livro.status&.capitalize %>
+</p>
+
+<p>
+  <strong>Observações:</strong>
+  <%= @livro.observacoes %>
+</p>
+
+<hr>
+
+<div>
+  <%= link_to "Editar", edit_livro_path(@livro), class: "btn btn-secondary" %>
+  <%= link_to "Voltar para a lista", livros_path, class: "btn btn-secondary" %>
+</div>
+
+<div style="margin-top: 20px;">
+    <%= button_to "Apagar Livro", @livro, method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: 'Tem a certeza que deseja apagar este livro? Todo o seu histórico de empréstimos será perdido.' } } %>
+</div>
+

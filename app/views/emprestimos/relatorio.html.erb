@@ -1,0 +1,46 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1>Relatório de Empréstimos Atrasados</h1>
+  <%= link_to "Voltar para Empréstimos", emprestimos_path, class: "btn btn-secondary" %>
+</div>
+
+<br>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Livro</th>
+      <th>Usuário</th>
+      <th>Data do Empréstimo</th>
+      <th>Devolução Prevista</th>
+      <th>Dias de Atraso</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% if @emprestimos_atrasados.any? %>
+      <% @emprestimos_atrasados.each do |emprestimo| %>
+        <tr>
+          <td><%= emprestimo.livro&.titulo || "N/A" %></td>
+          <td><%= emprestimo.usuario_biblioteca&.nome_completo || "N/A" %></td>
+          <td><%= l emprestimo.data_emprestimo, format: :short if emprestimo.data_emprestimo %></td>
+          <td><%= l emprestimo.data_devolucao, format: :short if emprestimo.data_devolucao %></td>
+          <td>
+            <span class="texto-atrasado">
+              <%= (Date.current - emprestimo.data_devolucao).to_i %> dias
+            </span>
+          </td>
+          <td>
+            <%= link_to "Ver Detalhes", emprestimo %>
+          </td>
+        </tr>
+      <% end %>
+    <% else %>
+      <tr>
+        <td colspan="6" style="text-align: center; padding: 20px;">
+           Nenhum empréstimo atrasado no momento!
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

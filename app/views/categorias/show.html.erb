@@ -1,0 +1,8 @@
+<h1>Categoria: <%= @categoria.nome %></h1>
+
+<br>
+
+<div>
+  <%= link_to "Editar esta categoria", edit_categoria_path(@categoria) %> |
+  <%= link_to "Voltar para categorias", categorias_path %>
+</div>

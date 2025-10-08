@@ -1,0 +1,12 @@
+<h1>Usuários da Biblioteca</h1>
+
+<div id="usuario_bibliotecas">
+  <% @usuario_bibliotecas.each do |usuario| %>
+    <p>
+      <strong><%= link_to usuario.nome_completo, usuario %></strong>
+      (<%= usuario.cpf %>)
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "Novo usuário", new_usuario_biblioteca_path %>

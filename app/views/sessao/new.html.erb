@@ -1,0 +1,112 @@
+<%# Estilos para o novo layout de duas colunas %>
+<style>
+  body.login-background {
+    background-color: #f0f2f5;
+  }
+
+  .login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(90vh - 70px);
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* O novo "cartão" que conterá as duas colunas */
+  .login-card-horizontal {
+    display: flex;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px; /* Largura máxima do cartão */
+    overflow: hidden; /* Garante que as bordas arredondadas funcionem nos filhos */
+  }
+
+  /* Coluna da Esquerda: Formulário */
+  .login-form-section {
+    flex: 1; /* Ocupa metade do espaço */
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  /* Coluna da Direita: Imagem */
+  .login-image-section {
+    flex: 1; /* Ocupa a outra metade */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f9fa; /* Um fundo subtil para a imagem */
+    padding: 2rem;
+  }
+
+  .brasao-logo {
+    max-width: 180px; /* Um pouco maior para preencher o espaço */
+    height: auto;
+  }
+
+  /* Design Responsivo: para ecrãs menores que 800px */
+  @media (max-width: 800px) {
+    .login-card-horizontal {
+      flex-direction: column; /* Empilha as colunas */
+    }
+    .login-image-section {
+      order: -1; /* Joga a imagem para o topo em ecrãs pequenos */
+      padding: 2rem;
+    }
+    .brasao-logo {
+      max-width: 120px;
+    }
+  }
+
+  /* (O resto dos estilos para o formulário continua o mesmo...) */
+  .login-header h2 { font-size: 2rem; color: #212529; font-weight: 600; margin-top: 0; margin-bottom: 0.5rem; }
+  .login-header p { color: #6c757d; margin-bottom: 2rem; font-size: 1rem; }
+  .form-field { margin-bottom: 1.5rem; text-align: left; }
+  .form-field label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #495057; }
+  .form-input { width: 100%; padding: 0.8rem 1rem; border: 1px solid #ced4da; border-radius: 8px; box-sizing: border-box; font-size: 1rem; transition: all 0.2s ease-in-out; }
+  .form-input:focus { border-color: #007bff; outline: none; box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.15); }
+  .btn-primary-login { width: 100%; padding: 0.9rem 1rem; background-color: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 600; margin-top: 1rem; transition: all 0.3s ease; }
+  .btn-primary-login:hover { background-color: #0056b3; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2); }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card-horizontal">
+    
+    <div class="login-form-section">
+      <div class="login-header">
+        <h2>Bem-vindo de Volta</h2>
+        <p>Faça login para aceder ao sistema.</p>
+      </div>
+      <%= form_with(url: login_path, local: true) do |form| %>
+        <div class="form-field">
+          <%= form.label :email, "Endereço de e-mail" %>
+          <%= form.email_field :email, class: "form-input", required: true, autofocus: true %>
+        </div>
+        <div class="form-field">
+          <%= form.label :password, "Senha" %>
+          <%= form.password_field :password, class: "form-input", required: true %>
+        </div>
+        <div class="form-actions">
+          <%= form.submit "Entrar", class: "btn-primary-login" %>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="login-image-section">
+      <%= image_tag "brasao.png", alt: "Brasão da Biblioteca", class: "brasao-logo" %>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.body.classList.add('login-background');
+  document.addEventListener('turbo:before-render', () => {
+    document.body.classList.remove('login-background');
+  });
+</script>

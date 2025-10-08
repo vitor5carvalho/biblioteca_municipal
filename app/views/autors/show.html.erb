@@ -1,0 +1,20 @@
+<h1>Detalhes do Autor</h1>
+
+<div>
+  <strong>Nome:</strong>
+  <%= @autor.nome %>
+</div>
+
+<div>
+  <strong>Nacionalidade:</strong>
+  <%= @autor.nacionalidade %>
+</div>
+
+<br>
+
+<div>
+  <%= link_to "Editar", edit_autor_path(@autor), class: "btn btn-secondary" %>
+  <%= link_to "Voltar para a lista", autors_path, class: "btn btn-secondary" %>
+  <br><br>
+  <%= button_to "Apagar este autor", @autor, method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: 'Tem certeza?' } } %>
+</div>

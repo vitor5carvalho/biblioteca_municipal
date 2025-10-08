@@ -1,0 +1,38 @@
+<%= form_with(model: usuario_biblioteca) do |form| %>
+  <% if usuario_biblioteca.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(usuario_biblioteca.errors.count, "erro") %> impediu este usuário de ser salvo:</h2>
+      <ul>
+        <% usuario_biblioteca.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nome_completo %><br>
+    <%= form.text_field :nome_completo %>
+  </div>
+
+  <div>
+    <%= form.label :cpf %><br>
+    <%= form.text_field :cpf %>
+  </div>
+
+  <div>
+    <%= form.label :telefone %><br>
+    <%= form.text_field :telefone %>
+  </div>
+
+  <div>
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.submit "Salvar Usuário" %>
+  </div>
+<% end %>

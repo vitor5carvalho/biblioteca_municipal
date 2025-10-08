@@ -1,0 +1,26 @@
+<style>
+  .simple-login-wrapper { display: flex; justify-content: center; align-items: center; padding: 40px 20px; background-color: #f0f2f5; min-height: calc(90vh - 70px); box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .simple-login-card { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+  .simple-login-card h2 { text-align: center; font-size: 24px; font-weight: 600; color: #333; margin-top: 0; margin-bottom: 10px; }
+  .simple-login-card p { text-align: center; color: #666; margin-bottom: 30px; }
+  .form-field { margin-bottom: 20px; }
+  .form-field label { display: block; margin-bottom: 5px; font-weight: 500; }
+  .form-input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+  .btn-primary { width: 100%; padding: 12px; font-size: 16px; font-weight: bold; color: #fff; background-color: #007bff; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+
+<div class="simple-login-wrapper">
+  <div class="simple-login-card">
+    <h2>Esqueceu a sua Senha?</h2>
+    <p>Insira o seu e-mail para receber o link de recuperação.</p>
+    <%= form_with url: recuperacao_senhas_path, method: :post, local: true do |form| %>
+      <div class="form-field">
+        <%= label_tag :email, "Endereço de e-mail" %>
+        <%= email_field_tag :email, "", class: "form-input", required: true, autofocus: true %>
+      </div>
+      <div class="form-actions">
+        <%= submit_tag "Enviar Link", class: "btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

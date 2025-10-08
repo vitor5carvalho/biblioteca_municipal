@@ -1,0 +1,43 @@
+
+<%= form_with(model: livro) do |form| %>
+  <% if livro.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(livro.errors.count, "error") %> prohibited this livro from being saved:</h2>
+
+      <ul>
+        <% livro.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :titulo, style: "display: block" %>
+    <%= form.text_field :titulo %>
+  </div>
+
+  <div>
+    <%= form.label :autor_id, "Autor" %>
+    <%= form.collection_select :autor_id, Autor.order(:nome), :id, :nome, { prompt: 'Escolha um autor' } %>
+  </div>
+
+  <div>
+    <%= form.label :categoria_id, "Categoria" %>
+    <%= form.collection_select :categoria_id, Categoria.order(:nome), :id, :nome, { prompt: 'Escolha uma categoria' } %>
+  </div>
+
+  <div>
+    <%= form.label :status %>
+    <%= form.select :status, ['disponível', 'emprestado'], { prompt: 'Selecione o status' } %>
+  </div>
+
+  <div>
+    <%= form.label :observacoes, "Observações" %>
+    <%= form.text_area :observacoes %>
+  </div>
+
+  <div>
+    <%= form.submit "Salvar Livro" %>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+<h1>Esqueceu a sua senha?</h1>
+
+<%= form_with url: create_password_path, method: :post do |form| %>
+  <div>
+    <%= form.label :email, "Digite o seu e-mail para receber as instruções" %><br>
+    <%= form.email_field :email, required: true %>
+  </div>
+  <br>
+  <div>
+    <%= form.submit "Enviar instruções de recuperação" %>
+  </div>
+<% end %>
+
+<%= link_to "Voltar para o login", login_path %>

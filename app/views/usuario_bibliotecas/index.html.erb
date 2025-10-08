@@ -1,0 +1,32 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1>Usuários da Biblioteca</h1>
+  <%= link_to "Novo Usuário", new_usuario_biblioteca_path, class: "btn btn-primary" %>
+</div>
+
+<br>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nome Completo</th> <th>Email</th>
+      <th>Telefone</th>
+      <th colspan="3">Ações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @usuario_bibliotecas.each do |usuario_biblioteca| %>
+      <tr>
+        <td><%= usuario_biblioteca.nome_completo %></td> <td><%= usuario_biblioteca.email %></td>
+        <td><%= usuario_biblioteca.telefone %></td>
+        <td>
+          <%= link_to "Ver", usuario_biblioteca_path(usuario_biblioteca) %>
+        </td>
+        <td><%= link_to "Editar", edit_usuario_biblioteca_path(usuario_biblioteca) %></td>
+        <td>
+          <%= link_to "Apagar", usuario_biblioteca_path(usuario_biblioteca), class: "link-danger", data: { turbo_method: :delete, turbo_confirm: 'Tem certeza?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

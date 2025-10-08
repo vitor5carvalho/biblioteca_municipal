@@ -1,0 +1,10 @@
+<h1>Editar Empréstimo</h1>
+
+<%= render "form", emprestimo: @emprestimo %>
+
+<br>
+
+<div>
+  <%= link_to "Ver Detalhes", @emprestimo, class: "btn btn-secondary" %> |
+  <%= link_to "Voltar para a lista", emprestimos_path, class: "btn btn-secondary" %>
+</div>

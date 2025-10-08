@@ -1,0 +1,27 @@
+<%= form_with(model: autor) do |form| %>
+  <% if autor.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(autor.errors.count, "error") %> prohibited this autor from being saved:</h2>
+
+      <ul>
+        <% autor.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nome, style: "display: block" %>
+    <%= form.text_field :nome %>
+  </div>
+
+  <div>
+    <%= form.label :nacionalidade, style: "display: block" %>
+    <%= form.text_field :nacionalidade %>
+  </div>
+
+  <div>
+    <%= form.submit "Salvar Autor", class: "btn btn-primary" %>
+  </div>
+<% end %>

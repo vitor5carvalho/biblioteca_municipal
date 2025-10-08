@@ -1,0 +1,37 @@
+<%= form_with(model: emprestimo) do |form| %>
+  <% if emprestimo.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(emprestimo.errors.count, "erro") %> impediram este empréstimo de ser salvo:</h2>
+      <ul>
+        <% emprestimo.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%# O label muda dependendo se estamos na página de 'new' ou 'edit' %>
+    <%= form.label :livro_id, emprestimo.new_record? ? "Livro (Apenas disponíveis)" : "Livro" %>
+    <%= form.collection_select :livro_id, @livros, :id, :titulo, { prompt: 'Digite para buscar um livro...' }, { data: { controller: "tomselect" }, class: "form-input" } %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :usuario_biblioteca_id, "Usuário" %>
+    <%= form.collection_select :usuario_biblioteca_id, @usuarios, :id, :nome_completo, { prompt: 'Digite para buscar um usuário...' }, { data: { controller: "tomselect" }, class: "form-input" } %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :data_emprestimo %>
+    <%= form.date_field :data_emprestimo, class: "form-input" %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :data_devolucao, "Data de Devolução Prevista" %>
+    <%= form.date_field :data_devolucao, class: "form-input" %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Salvar Empréstimo", class: "btn btn-primary" %>
+  </div>
+<% end %>

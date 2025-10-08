@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BibliotecaMunicipal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@latest/dist/turbo.es2017-umd.js" defer></script>
+    <%= javascript_importmap_tags %>
+    
+    <style>
+      html {
+      }
+      body {
+        min-width: 100%;
+        margin: 0; 
+        font-family: sans-serif;
+      }
+      main {
+        background-color: white; 
+      }
+      
+      .navbar {
+        background-color: #003366;
+        padding: 15px 30px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .navbar a { color: white; text-decoration: none; padding: 8px 15px; border-radius: 4px; transition: background-color 0.3s; }
+      .navbar a:hover { background-color: #0055a4; }
+      .navbar-brand { font-size: 1.5em; font-weight: bold; }
+      .navbar-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .navbar-user-info { font-weight: bold; padding-right: 15px; }
+      .flash-notice { background-color: #d4edda; color: #155724; padding: 15px; text-align: center; }
+      .flash-alert { background-color: #f8d7da; color: #721c24; padding: 15px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <%= link_to "Biblioteca", root_path %>
+      </div>
+      <div class="navbar-links">
+        <% if bibliotecario_logado? %>
+          <span class="navbar-user-info">Olá, <%= bibliotecario_atual.nome %>!</span>
+          <%= link_to "Livros", livros_path %>
+          <%= link_to "Empréstimos", emprestimos_path %>
+          <%= link_to "Autores", autors_path %>
+          <%= link_to "Categorias", categorias_path %>
+          <%= link_to "Usuários", usuario_bibliotecas_path %>
+          <%= link_to "Bibliotecários", bibliotecarios_path %>
+          <% if bibliotecario_atual.supervisor? %>
+            <%= link_to "Relatórios", relatorio_emprestimos_path %>
+          <% end %>
+          <%= link_to "Sair", logout_path %>
+        <% else %>
+          <%= link_to "Entrar", login_path %>
+        <% end %>
+      </div>
+    </nav>
+    <main style="padding: 20px;">
+      <% if notice %>
+        <p class="flash-notice"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="flash-alert"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<h1>Realizar Novo Empréstimo</h1>
+
+<%= form_with(model: @emprestimo) do |form| %>
+  <% if @emprestimo.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(@emprestimo.errors.count, "erro") %> impediram este empréstimo de ser salvo:</h2>
+      <ul>
+        <% @emprestimo.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <%= form.label :livro_id, "Livro (Apenas disponíveis)" %>
+    <%= form.collection_select :livro_id, @livros_disponiveis, :id, :titulo, { prompt: 'Digite para buscar um livro...' }, { data: { controller: "tomselect" }, class: "form-input" } %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :usuario_biblioteca_id, "Usuário" %>
+    <%= form.collection_select :usuario_biblioteca_id, @usuarios, :id, :nome_completo, { prompt: 'Digite para buscar um usuário...' }, { data: { controller: "tomselect" }, class: "form-input" } %>
+  </div>
+  
+  <div class="form-field">
+    <%= label_tag "emprestimo[senha_emprestimo_digitada]", "Senha de Empréstimo do Usuário" %>
+    <%= password_field_tag "emprestimo[senha_emprestimo_digitada]", "", class: "form-input", required: true %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :data_emprestimo %>
+    <%= form.date_field :data_emprestimo, value: Date.current, class: "form-input" %>
+  </div>
+
+  <div class="form-field">
+    <%= form.label :data_devolucao, "Data de Devolução Prevista" %>
+    <%= form.date_field :data_devolucao, value: Date.current + 15.days, class: "form-input" %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Realizar Empréstimo", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar para empréstimos", emprestimos_path, class: "btn btn-secondary" %>
+</div>
