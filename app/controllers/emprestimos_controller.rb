@@ -8,7 +8,7 @@ class EmprestimosController < ApplicationController
     if params[:query].present?
       query = "%#{params[:query]}%"
       emprestimos = emprestimos.joins(:livro, :usuario_biblioteca)
-                               .where("livros.titulo ILIKE ? OR usuario_bibliotecas.nome_completo ILIKE ?", query, query)
+                               .where("livros.titulo LIKE ? OR usuario_bibliotecas.nome_completo LIKE ?", query, query)
     end
 
     @emprestimos = emprestimos.order(data_emprestimo: :desc)
@@ -24,7 +24,6 @@ class EmprestimosController < ApplicationController
 
   def create
     @emprestimo = Emprestimo.new(emprestimo_params)
-    
     begin
       usuario = UsuarioBiblioteca.find(emprestimo_params[:usuario_biblioteca_id])
     rescue ActiveRecord::RecordNotFound
@@ -33,9 +32,7 @@ class EmprestimosController < ApplicationController
       render :new, status: :unprocessable_entity
       return
     end
-    
     senha_digitada = params[:emprestimo][:senha_emprestimo_digitada]
-
     if usuario.senha_emprestimo == senha_digitada
       @emprestimo.status = 'ativo'
       if @emprestimo.save
@@ -88,17 +85,15 @@ class EmprestimosController < ApplicationController
   end
 
   private
-
   def recarregar_dados_do_formulario
     @livros_disponiveis = Livro.where(status: 'disponivel').order(:titulo)
     @usuarios = UsuarioBiblioteca.order(:nome_completo)
   end
-
   def set_emprestimo
     @emprestimo = Emprestimo.find(params[:id])
   end
-
   def emprestimo_params
     params.require(:emprestimo).permit(:livro_id, :usuario_biblioteca_id, :data_emprestimo, :data_devolucao)
   end
 end
+
